@@ -108,6 +108,21 @@ function App() {
     )
   }
 
+  const getDateRange = () => {
+    if (stories.length === 0) return null
+    const timestamps = stories.map(s => s.time)
+    const minDate = new Date(Math.min(...timestamps) * 1000)
+    const maxDate = new Date(Math.max(...timestamps) * 1000)
+
+    const formatDate = (date: Date) => {
+      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    }
+
+    return { min: formatDate(minDate), max: formatDate(maxDate) }
+  }
+
+  const dateRange = getDateRange()
+
   return (
     <div className="min-h-screen bg-green-50 relative">
       <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-orange-200 to-transparent pointer-events-none"></div>
@@ -120,6 +135,21 @@ function App() {
             Top stories from the last three months
           </p>
         </header>
+
+        {dateRange && (
+          <div className="mb-6 p-4 bg-white rounded-lg border border-slate-200">
+            <div className="flex items-center justify-between text-sm">
+              <div>
+                <span className="text-slate-500">Total stories: </span>
+                <span className="font-semibold text-slate-900">{stories.length}</span>
+              </div>
+              <div>
+                <span className="text-slate-500">Date range: </span>
+                <span className="font-semibold text-slate-900">{dateRange.min} - {dateRange.max}</span>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="space-y-6">
           {stories.map((story, index) => (
