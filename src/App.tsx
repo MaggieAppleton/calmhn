@@ -109,8 +109,8 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 relative">
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-orange-200 to-transparent pointer-events-none"></div>
+    <div className="min-h-screen bg-purple-50 relative">
+      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-purple-200 to-transparent pointer-events-none"></div>
       <div className="max-w-3xl mx-auto px-6 py-12 relative">
         <header className="mb-8">
           <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">
