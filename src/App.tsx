@@ -137,15 +137,15 @@ function App() {
         </header>
 
         {dateRange && (
-          <div className="mb-6 p-4 bg-white rounded-lg border border-slate-200">
+          <div className="mb-6 p-4 bg-purple-100 rounded-lg border border-purple-200">
             <div className="flex items-center justify-between text-sm">
               <div>
-                <span className="text-slate-500">Total stories: </span>
-                <span className="font-semibold text-slate-900">{stories.length}</span>
+                <span className="text-purple-700">Total stories: </span>
+                <span className="font-semibold text-purple-900">{stories.length}</span>
               </div>
               <div>
-                <span className="text-slate-500">Date range: </span>
-                <span className="font-semibold text-slate-900">{dateRange.min} - {dateRange.max}</span>
+                <span className="text-purple-700">Date range: </span>
+                <span className="font-semibold text-purple-900">{dateRange.min} - {dateRange.max}</span>
               </div>
             </div>
           </div>
